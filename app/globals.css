@@ -1,15 +1,103 @@
+
 @import "tailwindcss";
 
-@theme inline {
-  --font-blackletter: var(--font-blackletter), serif;
-  --font-serif: var(--font-serif), Georgia, serif;
-  --font-mono: var(--font-mono), monospace;
+/* Tailwind CSS v4: class-based dark mode */
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* Theme tokens */
+:root {
+  color-scheme: light;
+
+  --background: #F3EFE6;
+  --foreground: #211F1C;
+
+  --surface: #EDE9DF;
+  --surface-paper: #EFECE4;
+
+  --muted: #716A60;
+  --muted-light: #847B70;
+
+  --border: #DFD8CE;
+  --border-strong: #D3C9BC;
+
+  --accent: #B86343;
+  --accent-hover: #A34F36;
 }
 
-/* Subtle archival paper grain overlay */
+.dark {
+  color-scheme: dark;
+
+  --background: #141413;
+  --foreground: #EDE9DF;
+
+  --surface: #1D1C19;
+  --surface-paper: #191816;
+
+  --muted: #A69D91;
+  --muted-light: #91877B;
+
+  --border: #34312C;
+  --border-strong: #454039;
+
+  --accent: #E07A5F;
+  --accent-hover: #EF9277;
+}
+
+/* Expose CSS variables to Tailwind */
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-surface: var(--surface);
+  --color-muted: var(--muted);
+  --color-muted-light: var(--muted-light);
+  --color-border: var(--border);
+  --color-border-strong: var(--border-strong);
+  --color-accent: var(--accent);
+  --color-accent-hover: var(--accent-hover);
+}
+
+/* Base styles */
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--background);
+  color: var(--foreground);
+}
+
+/* Subtle archival paper texture */
 .paper-texture {
-  background-color: #EFECE4;
-  background-image: radial-gradient(rgba(27, 54, 93, 0.04) 1px, transparent 0),
-    url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://w3.org id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='0.045'/%3E%3C/svg%3E");
+  background-color: var(--surface-paper);
+  background-image:
+    radial-gradient(
+      rgba(27, 54, 93, 0.04) 1px,
+      transparent 1px
+    ),
+    url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='0.045'/%3E%3C/svg%3E");
+
   background-size: 24px 24px, 200px 200px;
+}
+
+/* Dark mode paper texture */
+.dark .paper-texture {
+  background-image:
+    radial-gradient(
+      rgba(237, 233, 223, 0.035) 1px,
+      transparent 1px
+    ),
+    url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='0.045'/%3E%3C/svg%3E");
+}
+
+/* Accessible keyboard focus */
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 4px;
+}
+
+/* Respect reduced motion preferences */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
 }

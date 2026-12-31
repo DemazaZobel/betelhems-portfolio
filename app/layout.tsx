@@ -1,9 +1,11 @@
+
 import type { Metadata } from "next";
 import {
   Plus_Jakarta_Sans,
   Instrument_Serif,
   JetBrains_Mono,
 } from "next/font/google";
+import ThemeProvider from "@/components/ThemeProvider";
 import "./globals.css";
 
 const sans = Plus_Jakarta_Sans({
@@ -38,10 +40,13 @@ export default function RootLayout({
   return (
     <html
       lang="en"
+      suppressHydrationWarning
       className={`${sans.variable} ${serif.variable} ${mono.variable} scroll-smooth`}
     >
-      <body className="min-h-screen bg-[#F3EFEA] font-sans text-[#1C1B19] antialiased selection:bg-[#B86343]/20 selection:text-[#1C1B19]">
-        {children}
+      <body className="min-h-screen bg-background font-sans text-foreground antialiased selection:bg-[#B86343]/20 selection:text-foreground transition-colors duration-300">
+        <ThemeProvider>
+          {children}
+        </ThemeProvider>
       </body>
     </html>
   );
